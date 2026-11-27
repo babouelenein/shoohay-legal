@@ -1,0 +1,66 @@
+/* Shoo Hay legal and support pages. Plain CSS, no web fonts, no external requests.
+   Colors from the landing page tokens (design/tokens.json v0.1.0). System font stacks only:
+   every stack ends in fonts that ship with iOS, macOS, Windows or Android and cover Arabic. */
+:root {
+  --bg: #FFF6E6;
+  --surface: #FFFFFF;
+  --surface-alt: #F7E9CF;
+  --ink: #1A1030;
+  --ink-muted: #4A3D66;
+  --border: #8A7EC6;
+  --night: #140C2B;
+  --on-night: #FFF6E6;
+  --gold: #F5B63F;
+  --link: #2C2257;
+  --font-latin: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-arabic: "SF Arabic", "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, "Arial", sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #140C2B;
+    --surface: #1E1540;
+    --surface-alt: #2C2257;
+    --ink: #FFF6E6;
+    --ink-muted: #C8BFE8;
+    --border: #8A7EC6;
+    --link: #FFCF70;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-latin);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+:lang(ar) { font-family: var(--font-arabic); line-height: 1.85; }
+:lang(en) { font-family: var(--font-latin); }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+header.site { background: var(--night); color: var(--on-night); }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; padding-bottom: 12px; }
+header.site a { color: var(--on-night); text-decoration: none; }
+.brand { font-weight: 700; font-size: 1.2rem; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+nav a { padding: 6px 0; min-height: 44px; display: inline-flex; align-items: center; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; }
+nav a.lang { color: var(--gold); font-weight: 600; }
+main { padding-top: 24px; padding-bottom: 40px; }
+h1 { font-size: 1.75rem; line-height: 1.3; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1.25rem; line-height: 1.35; margin: 2rem 0 0.5rem; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+ul, ol { padding-inline-start: 1.5rem; }
+li { margin: 0.25rem 0; }
+.table { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: start; vertical-align: top; }
+th { background: var(--surface-alt); }
+bdi[dir="ltr"] { unicode-bidi: isolate; }
+footer.site { border-top: 1px solid var(--border); color: var(--ink-muted); font-size: 0.9rem; }
+footer.site .wrap { padding-top: 16px; padding-bottom: 24px; }
+footer.site a { color: var(--ink-muted); }
