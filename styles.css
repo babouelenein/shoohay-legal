@@ -64,3 +64,17 @@ bdi[dir="ltr"] { unicode-bidi: isolate; }
 footer.site { border-top: 1px solid var(--border); color: var(--ink-muted); font-size: 0.9rem; }
 footer.site .wrap { padding-top: 16px; padding-bottom: 24px; }
 footer.site a { color: var(--ink-muted); }
+
+/* App Store link (plain button, not Apple's badge artwork; no external request) */
+.get { margin: 1.25rem 0 1.5rem; }
+a.appstore {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.75rem;
+  background: var(--night);
+  color: var(--on-night);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--gold);
+}
+a.appstore:hover, a.appstore:focus-visible { background: #2C2257; outline: 2px solid var(--gold); outline-offset: 2px; }
